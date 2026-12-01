@@ -1086,7 +1086,7 @@ body.sheetOpen.ph .spot .ring,body.sheetOpen.ph .spot .lbl{visibility:hidden}
   "use strict";
 
    
-  var BUILD = "CXE-20261201-1626";
+  var BUILD = "CXE-20261201-1647";
   var LSKEY = "chiikawa.xmas.v1";
   var SALT = "chiikawa-xmas:";       
 
@@ -4632,7 +4632,8 @@ window.GAME = {"title":"치이카와 크리스마스 탈출기","icons":[{"id":"
         try {
           var hit = await caches.match("index.html");
           if (!hit) hit = await caches.match(new URL("index.html", location.href).href);
-          if (hit) { b.className = "banner ready"; b.textContent = "오프라인 준비 완료 ✓"; return; }
+          var reg = hit && await navigator.serviceWorker.getRegistration();
+          if (hit && reg && reg.active) { b.className = "banner ready"; b.textContent = "오프라인 준비 완료 ✓"; return; }
         } catch (e) {}
         await new Promise(function (r) { setTimeout(r, i < 20 ? 400 : 2000); });
       }
