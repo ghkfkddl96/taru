@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<rect width="1000" height="1000" fill="#2a2a2f"/>
+<rect x="20" y="20" width="960" height="960" rx="22" fill="#1f1f23" stroke="#3a3a41" stroke-width="3"/>
+<text x="500" y="140" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="56" font-weight="700" fill="#c9cad0">문제 30 그림 자리</text>
+<text x="500" y="205" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="32" fill="#8b8d95">아이템 쓰기 · 3막</text>
+<text x="500" y="930" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="26" fill="#5a5b63">실물 사진으로 교체 (pz_p30.svg)</text>
+<rect x="300" y="440" width="400" height="300" rx="18" fill="rgba(255,255,255,.05)" stroke="#c9cad0" stroke-width="3" stroke-dasharray="12 9"/>
+<text x="500" y="602" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="34" fill="#f2f2f4">아이템 쓰는 자리</text>
+</svg>

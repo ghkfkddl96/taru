@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26262a"/><stop offset="1" stop-color="#121214"/></linearGradient></defs>
+<rect width="900" height="1600" fill="url(#g)"/>
+<rect x="24" y="24" width="852" height="1552" rx="18" fill="none" stroke="#3a3a41" stroke-width="3"/>
+<text x="450" y="264" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="70" font-weight="700" fill="#c9cad0">거실</text>
+<text x="450" y="328" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="28" fill="#8b8d95">2막 · 집 사진 자리</text>
+<text x="450" y="1528" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="26" fill="#5a5b63">주인이 찍은 집 사진으로 교체 (map_living.svg)</text>
+</svg>

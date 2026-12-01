@@ -1,0 +1,21 @@
+{
+  "name": "치이카와 크리스마스 탈출기",
+  "short_name": "치이카와 탈출기",
+  "description": "집에서 하는 크리스마스 방탈출",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "./index.html",
+  "scope": "./",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
