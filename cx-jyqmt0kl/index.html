@@ -1001,6 +1001,133 @@ input.txtIn{flex:1 1 auto;min-width:0;height:44px;font-size:16px;line-height:1.2
 .hostKey:active{background:var(--n5)}
 .gcStats{font-size:12px;color:var(--n7);margin-top:8px;line-height:1.5}
 body.sheetOpen.ph .spot .ring,body.sheetOpen.ph .spot .lbl{visibility:hidden}
+.tvr{
+  --cell:clamp(46px, calc((100vw - 32px - 28px - 46px - 52px - 15px - 12px) / 4), 64px);
+  --cu:#c98b55; --cuDark:#0d0e11; --elec:#5cc4ff; --elecGlow:rgba(70,175,255,.75); --pick:#f2c76b;
+  position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 12px);
+  background:radial-gradient(120% 70% at 50% 0%,#1a1b20 0%,var(--n0,#0b0b0c) 70%);color:var(--n9,#f2f2f4);
+  overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+body.tvrOpen #snowIntro{display:none}
+.tvrHead{position:relative;width:100%;max-width:400px;text-align:center;padding:0 44px;flex:0 0 auto}
+.tvrTitle{font-size:17px;font-weight:700;line-height:1.5;letter-spacing:.4px}
+.tvrSub{font-size:12px;line-height:1.5;color:var(--n7,#8b8d95);margin-top:2px;word-break:keep-all}
+.tvrClose{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:22px;border:1px solid var(--n4,#2a2a2f);
+  background:transparent;color:var(--n8,#c9cad0);font-size:20px;line-height:1}
+.tvr.tvOn .tvrSub{visibility:hidden}
+.tvrStage{flex:1 1 auto;width:100%;max-width:400px;display:flex;align-items:center;justify-content:center;min-height:0;
+  perspective:1200px;-webkit-perspective:1200px;padding:10px 0}
+.tvrFlip{position:relative;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.5,.05,.25,1)}
+.tvr.tvOn .tvrFlip{transform:rotateY(180deg);height:100%}
+.tvrBack,.tvrFront{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tvrFront{visibility:hidden;transition:visibility 0s linear .45s}
+.tvr.tvOn .tvrFront{visibility:visible}
+.tvr.tvOn .tvrBack{visibility:hidden;transition:visibility 0s linear .45s}
+.tvrBack{position:relative;border-radius:18px;padding:36px 14px 12px;
+  background:linear-gradient(180deg,#2a2b31 0%,#1d1e23 100%);border:1px solid #393a41;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.45)}
+.tvr.tvOn .tvrBack{height:100%}
+.tvrVents{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.tvrVents i{display:block;width:22px;height:5px;border-radius:3px;background:#0f1013;box-shadow:inset 0 1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.05)}
+.tvrScrew{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a8c94,#4a4b52);
+  box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.tvrScrew::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:1px;background:#2a2b30;transform:rotate(35deg)}
+.tvrScrew.tl{top:9px;left:9px}.tvrScrew.tr{top:9px;right:9px}.tvrScrew.bl{bottom:9px;left:9px}.tvrScrew.br{bottom:9px;right:9px}
+.tvrLabel{display:flex;gap:6px;align-items:center;width:max-content;max-width:100%;margin:-6px auto 10px;padding:1px 8px;border-radius:4px;
+  border:1px solid #3d3e45;background:rgba(233,230,220,.05);font-size:9px;line-height:1.5;color:#7d7f87;letter-spacing:.4px;white-space:nowrap}
+.tvrLabel b{color:#a9abb2;font-weight:700}
+.tvrDeck{display:grid;grid-template-columns:46px auto 52px;column-gap:6px;row-gap:5px;justify-content:center;align-items:stretch}
+.tvrGrid{grid-column:2;grid-row:1 / -1;display:grid;gap:5px;padding:0}
+.tvrPower,.tvrBoard{position:relative;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+.tvrPower{grid-column:1;background:#15161a;border:1px solid #3a3b42}
+.tvrPower b,.tvrBoard b{font-size:9px;line-height:1.5;letter-spacing:.6px;color:var(--n8,#c9cad0);font-weight:700}
+.tvrPlug{position:relative;width:24px;height:24px;border-radius:7px;background:#25262c;border:1px solid #4a4b53;display:block}
+.tvrPlug i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#d0605c;box-shadow:0 0 6px rgba(208,96,92,.8)}
+.tvrPower::after,.tvrBoard::before{content:"";position:absolute;top:50%;height:13px;margin-top:-6.5px;background:var(--cu);width:8px}
+.tvrPower::after{right:-8px;border-radius:0 3px 3px 0}
+.tvrBoard::before{left:-8px;border-radius:3px 0 0 3px}
+.tvrPower.warm::after{background:#9cc9ec}
+.tvrPower.live .tvrPlug i{background:var(--elec);box-shadow:0 0 10px var(--elecGlow)}
+.tvrPower.live::after{background:var(--elec);box-shadow:0 0 8px var(--elecGlow)}
+.tvrBoard{grid-column:3;background:linear-gradient(160deg,#1f4a33,#14301f);border:1px solid #2f6b49;padding:4px 0}
+.tvrBoard .led{display:block;width:7px;height:7px;border-radius:50%;background:#2a3a30;border:1px solid #3d5546}
+.tvrBoard .chip{display:block;width:22px;height:10px;border-radius:2px;background:#101114;border:1px solid #2d2e33}
+.tvrBoard.live .led{background:var(--elec);border-color:#bfe8ff;box-shadow:0 0 8px var(--elecGlow);animation:tvrBlink .5s ease-in-out 3}
+.tvrBoard.live::before{background:var(--elec);box-shadow:0 0 8px var(--elecGlow)}
+@keyframes tvrBlink{50%{opacity:.35}}
+.tvrCell{position:relative;width:var(--cell);height:var(--cell);padding:0;border-radius:10px;border:1px solid #33343b;
+  background:#121317;box-shadow:inset 0 2px 5px rgba(0,0,0,.65);display:block;overflow:hidden;color:inherit}
+.tvrCell svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.tvrCell .sock{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:4px;border:1px dashed #4a4b53}
+.tvrCell.has{background:#17181d}
+.tvrCell.ready{border:1.5px dashed var(--pick);animation:tvrReady 1.2s ease-in-out infinite}
+@keyframes tvrReady{50%{background:rgba(242,199,107,.08)}}
+.tvrCell.fixed{background:linear-gradient(160deg,#30313a,#22232a);border-color:#4b4c55}
+.tvrCell .pin{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9ca4,#4a4b52)}
+.tvrCell .pin.p1{left:5px;top:5px}.tvrCell .pin.p2{right:5px;bottom:5px}
+.tvrCell.blocked{background:repeating-linear-gradient(45deg,#1a1b1f 0 6px,#121317 6px 12px);border-style:dashed}
+.tvrCell .xMark{position:absolute;inset:30%;border-radius:4px}
+.tvrCell.nope{animation:tvrNope .32s}
+@keyframes tvrNope{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.wBed{fill:none;stroke:var(--cuDark);stroke-width:21;stroke-linecap:round;stroke-linejoin:round}
+.wCu{fill:none;stroke:var(--cu);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.wJoint{fill:#3a2a1c;stroke:var(--cu);stroke-width:3}
+.wFlow{fill:none;stroke:var(--elec);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:100;stroke-dashoffset:100;animation:tvrFlow .26s linear forwards}
+@keyframes tvrFlow{to{stroke-dashoffset:0}}
+.tvrCell.warm .wCu{stroke:#9cc9ec}
+.tvrCell.warm .wJoint{stroke:#9cc9ec}
+.tvrCell.warm{box-shadow:inset 0 2px 5px rgba(0,0,0,.65),0 0 0 1px rgba(92,196,255,.28)}
+.tvrCell.live{border-color:#5cc4ff;box-shadow:inset 0 0 14px rgba(70,175,255,.35)}
+.tvrCell.live .wCu{stroke:var(--elec)}
+.tvrCell.live .wJoint{stroke:var(--elec);fill:#123048}
+.tvrCell.live svg{filter:drop-shadow(0 0 4px var(--elecGlow))}
+.tvrStatus{margin:10px 16px 0;text-align:center;font-size:12px;line-height:1.5;color:var(--n7,#8b8d95);letter-spacing:.3px}
+.tvrStatus.on{color:var(--elec)}
+.tvrFront{position:absolute;inset:0;transform:rotateY(180deg);border-radius:18px;background:#09090b;border:1px solid #2c2d33;
+  padding:12px 12px 26px;display:flex;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tvrBrand{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:9px;line-height:1.5;letter-spacing:2px;color:#4a4b53}
+.tvrScreen{position:relative;flex:1 1 auto;min-height:0;border-radius:8px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 20%,#0f3a6e 0%,#072046 55%,#04122a 100%)}
+.tvrScreen::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#dff3ff;opacity:0;transform:scaleX(0)}
+.tvr.tvOn .tvrScreen::before{animation:tvrCrt .9s ease-out .55s forwards}
+@keyframes tvrCrt{0%{opacity:0;transform:scaleX(0)}30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1) scaleY(120)}}
+.tvgWrap{position:absolute;inset:0;padding:18px 16px 14px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;opacity:0;transition:opacity .6s;overflow-y:auto}
+.tvr.tvShow .tvgWrap{opacity:1}
+.tvgHead{font-size:20px;font-weight:800;line-height:1.5;color:#7fd0ff;text-align:center;text-shadow:0 0 12px rgba(80,180,255,.55)}
+.tvgLead{font-size:13px;line-height:1.5;color:#a9dcff;text-align:center;margin-top:2px;word-break:keep-all}
+.tvgSteps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.tvgStep{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(40,120,220,.16);border:1px solid rgba(110,190,255,.28)}
+.tvgNo{flex:0 0 22px;height:22px;border-radius:11px;background:#2f86e0;color:#eaf6ff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
+.tvgIco{flex:0 0 26px;font-size:20px;line-height:1.3;text-align:center}
+.tvgTxt{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.5;color:#8fd3ff;word-break:keep-all;overflow-wrap:break-word}
+.tvgFoot{margin-top:22px;text-align:center;font-size:13px;line-height:1.5;font-weight:700;color:#5cb8ff;letter-spacing:.5px}
+.tvrTray{flex:0 0 auto;width:100%;max-width:400px;border:1px solid var(--n4,#2a2a2f);border-radius:14px;background:rgba(24,24,27,.85);padding:8px 10px 10px}
+.tvrTrayLabel{font-size:11px;line-height:1.5;color:var(--n7,#8b8d95);letter-spacing:.5px;margin:0 0 6px 2px}
+.tvrTrayRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tvrTrayRow.nope{animation:tvrNope .32s}
+.tvrPiece{position:relative;width:56px;height:56px;padding:0;border-radius:12px;border:1px solid #3a3b42;background:#16171b;color:inherit;
+  transition:transform .12s,border-color .12s,background .12s}
+.tvrPiece svg{position:absolute;left:7px;top:5px;width:38px;height:38px;display:block}
+.tvrPiece .cnt{position:absolute;right:5px;bottom:3px;font-size:11px;line-height:1.5;font-weight:700;color:var(--n8,#c9cad0)}
+.tvrPiece.empty{opacity:.32}
+.tvrPiece.sel{border:2px solid var(--pick);background:#2a2516;transform:translateY(-3px);box-shadow:0 0 0 3px rgba(242,199,107,.18)}
+.tvrPiece.sel .cnt{color:var(--pick)}
+.tvr.tvOn .tvrTray,.tvr.tvOn .tvrFoot{display:none}
+.tvrFoot{flex:0 0 auto;width:100%;max-width:400px;display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tvrMini{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--n7,#8b8d95);font-size:12px;line-height:1.5}
+.tvrGive{color:var(--n6,#5a5b63);font-size:11px;border:1px dashed #33343b;border-radius:10px;min-height:44px}
+.tvrGive[hidden]{display:none}
+.tvrToast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);transform:translate(-50%,8px);max-width:300px;
+  padding:9px 14px;border-radius:12px;background:rgba(242,242,244,.94);color:#121214;font-size:13px;line-height:1.5;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;word-break:keep-all;white-space:nowrap}
+.tvrToast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){ .tvrFlip{transition:none} .tvrCell.ready{animation:none} }
+.tvrFront{pointer-events:none}
+.tvr.tvOn .tvrFront{pointer-events:auto}
+.tvr.tvOn .tvrBack{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1086,7 +1213,7 @@ body.sheetOpen.ph .spot .ring,body.sheetOpen.ph .spot .lbl{visibility:hidden}
   "use strict";
 
    
-  var BUILD = "CXE-20261201-1647";
+  var BUILD = "CXE-20261214-1506";
   var LSKEY = "chiikawa.xmas.v1";
   var SALT = "chiikawa-xmas:";       
 
@@ -4005,7 +4132,266 @@ body.sheetOpen.ph .spot .ring,body.sheetOpen.ph .spot .lbl{visibility:hidden}
 })();
 
 ;
-window.GAME = {"title":"치이카와 크리스마스 탈출기","icons":[{"id":"tree","label":"트리","emoji":"🎄"},{"id":"star","label":"별","emoji":"⭐"},{"id":"bell","label":"종","emoji":"🔔"},{"id":"gift","label":"선물","emoji":"🎁"},{"id":"snow","label":"눈","emoji":"❄️"},{"id":"sock","label":"양말","emoji":"🧦"}],"colors":[{"id":"red","label":"빨강","hex":"#d0605c"},{"id":"green","label":"초록","hex":"#5bbf7a"},{"id":"blue","label":"파랑","hex":"#5aa0e8"},{"id":"yellow","label":"노랑","hex":"#e8c95a"},{"id":"white","label":"하양","hex":"#f2f2f4"},{"id":"purple","label":"보라","hex":"#a07ad8"}],"mapOrder":["entry","living","dress","bed"],"maps":{"entry":{"name":"현관·주방","act":1,"img":"map_entry.svg","nw":900,"nh":1600},"living":{"name":"거실","act":2,"img":"map_living.svg","nw":900,"nh":1600},"dress":{"name":"드레스룸·욕실","act":3,"img":"map_dress.svg","nw":900,"nh":1600},"bed":{"name":"침실","act":4,"img":"map_bed.svg","nw":900,"nh":1600}},"items":{"tool1":{"name":"물건 1(미정)","emoji":"📦"},"tool2":{"name":"물건 2(미정)","emoji":"📦"},"tool3":{"name":"물건 3(미정)","emoji":"📦"},"tool4":{"name":"물건 4(미정)","emoji":"📦"},"digit1":{"name":"숫자 카드 1","digit":"1","zoomText":"1막에서 얻은 숫자."},"digit2":{"name":"숫자 카드 2","digit":"2","zoomText":"2막에서 얻은 숫자."},"digit3":{"name":"숫자 카드 3","digit":"3","zoomText":"3막에서 얻은 숫자."},"digit4":{"name":"숫자 카드 4","digit":"4","zoomText":"4막에서 얻은 숫자."}},"puzzles":[{"id":"p01","no":1,"act":1,"group":"1-A","map":"entry","type":"find","weight":"light","title":"문제 1(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p01.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 1 힌트 1단계 — 살짝 방향만, 미정)","(문제 1 힌트 2단계 — 더 구체적으로, 미정)","(문제 1 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool1"},{"id":"p02","no":2,"act":1,"group":"1-A","map":"entry","type":"confirm","weight":"light","title":"문제 2(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p02.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 2 힌트 1단계 — 살짝 방향만, 미정)","(문제 2 힌트 2단계 — 더 구체적으로, 미정)","(문제 2 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 2(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p03","no":3,"act":1,"group":"1-A","map":"entry","type":"num","weight":"light","title":"문제 3(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p03.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 3 힌트 1단계 — 살짝 방향만, 미정)","(문제 3 힌트 2단계 — 더 구체적으로, 미정)","(문제 3 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 3(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p04","no":4,"act":1,"group":"1-A","map":"entry","type":"input","weight":"light","title":"문제 4(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p04.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 4 힌트 1단계 — 살짝 방향만, 미정)","(문제 4 힌트 2단계 — 더 구체적으로, 미정)","(문제 4 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":[],"rewardNote":"보상 4(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p05","no":5,"act":1,"group":"1-B","map":"entry","type":"use","weight":"light","title":"문제 5(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":"pz_p05.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 5 힌트 1단계 — 살짝 방향만, 미정)","(문제 5 힌트 2단계 — 더 구체적으로, 미정)","(문제 5 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:1-A"],"needItem":"tool1","rewardNote":"보상 5(미정)"},{"id":"p06","no":6,"act":1,"group":"1-B","map":"entry","type":"qr","weight":"light","title":"문제 6(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 6 힌트 1단계 — 살짝 방향만, 미정)","(문제 6 힌트 2단계 — 더 구체적으로, 미정)","(문제 6 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-A"],"rewardNote":"보상 6(미정)","hashes":["ebd914c474cbb43f7508b09b6805785ae672f008a5913739dca3e3e369600875"]},{"id":"p07","no":7,"act":1,"group":"1-B","map":"entry","type":"arrow","weight":"light","title":"문제 7(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p07.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 7 힌트 1단계 — 살짝 방향만, 미정)","(문제 7 힌트 2단계 — 더 구체적으로, 미정)","(문제 7 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-A"],"rewardNote":"보상 7(미정)","len":5,"hash":"120c538d771e5ef811f98c4d8c2031a4bb9cce93eae36a63e1fcbdce4773932d"},{"id":"p08","no":8,"act":1,"group":"1-C","map":"entry","type":"icon","weight":"light","title":"문제 8(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":"pz_p08.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 8 힌트 1단계 — 살짝 방향만, 미정)","(문제 8 힌트 2단계 — 더 구체적으로, 미정)","(문제 8 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:1-B"],"rewardNote":"보상 8(미정)","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p09","no":9,"act":1,"group":"1-C","map":"entry","type":"color","weight":"light","title":"문제 9(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p09.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 9 힌트 1단계 — 살짝 방향만, 미정)","(문제 9 힌트 2단계 — 더 구체적으로, 미정)","(문제 9 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-B"],"rewardNote":"보상 9(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p10","no":10,"act":1,"group":"1-C","map":"entry","type":"order","weight":"brain","title":"문제 10(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 10 힌트 1단계 — 살짝 방향만, 미정)","(문제 10 힌트 2단계 — 더 구체적으로, 미정)","(문제 10 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:1-B"],"rewardNote":"보상 10(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p11","no":11,"act":1,"group":"1-D","map":"entry","type":"clock","weight":"light","title":"문제 11(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 11 힌트 1단계 — 살짝 방향만, 미정)","(문제 11 힌트 2단계 — 더 구체적으로, 미정)","(문제 11 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:1-C"],"rewardNote":"보상 11(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p12","no":12,"act":1,"group":"1-D","map":"entry","type":"num","weight":"brain","title":"문제 12(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p12.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 12 힌트 1단계 — 살짝 방향만, 미정)","(문제 12 힌트 2단계 — 더 구체적으로, 미정)","(문제 12 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:1-C"],"finale":true,"give":"digit1","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p13","no":13,"act":2,"group":"2-A","map":"living","type":"find","weight":"light","title":"문제 13(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p13.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 13 힌트 1단계 — 살짝 방향만, 미정)","(문제 13 힌트 2단계 — 더 구체적으로, 미정)","(문제 13 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool2"},{"id":"p14","no":14,"act":2,"group":"2-A","map":"living","type":"confirm","weight":"light","title":"문제 14(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p14.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 14 힌트 1단계 — 살짝 방향만, 미정)","(문제 14 힌트 2단계 — 더 구체적으로, 미정)","(문제 14 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 14(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p15","no":15,"act":2,"group":"2-A","map":"living","type":"alpha","weight":"light","title":"문제 15(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p15.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 15 힌트 1단계 — 살짝 방향만, 미정)","(문제 15 힌트 2단계 — 더 구체적으로, 미정)","(문제 15 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 15(미정)","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"},{"id":"p16","no":16,"act":2,"group":"2-B","map":"living","type":"use","weight":"light","title":"문제 16(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p16.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 16 힌트 1단계 — 살짝 방향만, 미정)","(문제 16 힌트 2단계 — 더 구체적으로, 미정)","(문제 16 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:2-A"],"needItem":"tool2","rewardNote":"보상 16(미정)"},{"id":"p17","no":17,"act":2,"group":"2-B","map":"living","type":"match","weight":"brain","title":"문제 17(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 17 힌트 1단계 — 살짝 방향만, 미정)","(문제 17 힌트 2단계 — 더 구체적으로, 미정)","(문제 17 힌트 3단계 — 사실상 정답, 미정)"],"left":[{"id":"a","label":"왼쪽 1(미정)"},{"id":"b","label":"왼쪽 2(미정)"},{"id":"c","label":"왼쪽 3(미정)"}],"right":[{"id":"x","label":"오른쪽 1(미정)"},{"id":"y","label":"오른쪽 2(미정)"},{"id":"z","label":"오른쪽 3(미정)"}],"requires":["g:2-A"],"rewardNote":"보상 17(미정)","hash":"93c536a71e413da19c1955064e26b440984f10d5fcd0df279c6599bae45e0162"},{"id":"p18","no":18,"act":2,"group":"2-B","map":"living","type":"slider","weight":"light","title":"문제 18(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 18 힌트 1단계 — 살짝 방향만, 미정)","(문제 18 힌트 2단계 — 더 구체적으로, 미정)","(문제 18 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:2-A"],"rewardNote":"보상 18(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p19","no":19,"act":2,"group":"2-B","map":"living","type":"num","weight":"light","title":"문제 19(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p19.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 19 힌트 1단계 — 살짝 방향만, 미정)","(문제 19 힌트 2단계 — 더 구체적으로, 미정)","(문제 19 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:2-A"],"rewardNote":"보상 19(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p20","no":20,"act":2,"group":"2-C","map":"living","type":"pattern","weight":"light","title":"문제 20(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":"pz_p20.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 20 힌트 1단계 — 살짝 방향만, 미정)","(문제 20 힌트 2단계 — 더 구체적으로, 미정)","(문제 20 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:2-B"],"rewardNote":"보상 20(미정)","hash":"3894906415338637c56c6c8edeaf7dc4529b953ad24dd0be724b5d91ebbed515"},{"id":"p21","no":21,"act":2,"group":"2-C","map":"living","type":"input","weight":"light","title":"문제 21(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p21.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 21 힌트 1단계 — 살짝 방향만, 미정)","(문제 21 힌트 2단계 — 더 구체적으로, 미정)","(문제 21 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:2-B"],"rewardNote":"보상 21(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p22","no":22,"act":2,"group":"2-C","map":"living","type":"color","weight":"light","title":"문제 22(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":"pz_p22.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 22 힌트 1단계 — 살짝 방향만, 미정)","(문제 22 힌트 2단계 — 더 구체적으로, 미정)","(문제 22 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:2-B"],"rewardNote":"보상 22(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p23","no":23,"act":2,"group":"2-D","map":"living","type":"clock","weight":"brain","title":"문제 23(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 23 힌트 1단계 — 살짝 방향만, 미정)","(문제 23 힌트 2단계 — 더 구체적으로, 미정)","(문제 23 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:2-C"],"rewardNote":"보상 23(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p24","no":24,"act":2,"group":"2-D","map":"living","type":"nfc","weight":"light","title":"문제 24(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p24.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 24 힌트 1단계 — 살짝 방향만, 미정)","(문제 24 힌트 2단계 — 더 구체적으로, 미정)","(문제 24 힌트 3단계 — 사실상 정답, 미정)"],"ask":"태그가 안 읽히면 태그 옆에 적힌 낱말을 적어 줘","placeholder":"태그 옆 낱말","button":"확인","requires":["g:2-C"],"rewardNote":"보상 24(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"],"tagHash":"8daef6c6906a72e944b0dc94024175a6de1d5986437771ea3dfeaa8c7386b790"},{"id":"p25","no":25,"act":2,"group":"2-D","map":"living","type":"icon","weight":"brain","title":"문제 25(미정)","spot":{"x":6,"y":73,"w":26,"h":10},"img":"pz_p25.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 25 힌트 1단계 — 살짝 방향만, 미정)","(문제 25 힌트 2단계 — 더 구체적으로, 미정)","(문제 25 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:2-C"],"finale":true,"give":"digit2","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p26","no":26,"act":3,"group":"3-A","map":"dress","type":"find","weight":"light","title":"문제 26(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p26.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 26 힌트 1단계 — 살짝 방향만, 미정)","(문제 26 힌트 2단계 — 더 구체적으로, 미정)","(문제 26 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool3"},{"id":"p27","no":27,"act":3,"group":"3-A","map":"dress","type":"confirm","weight":"light","title":"문제 27(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p27.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 27 힌트 1단계 — 살짝 방향만, 미정)","(문제 27 힌트 2단계 — 더 구체적으로, 미정)","(문제 27 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 27(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p28","no":28,"act":3,"group":"3-A","map":"dress","type":"arrow","weight":"light","title":"문제 28(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p28.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 28 힌트 1단계 — 살짝 방향만, 미정)","(문제 28 힌트 2단계 — 더 구체적으로, 미정)","(문제 28 힌트 3단계 — 사실상 정답, 미정)"],"requires":[],"rewardNote":"보상 28(미정)","len":5,"hash":"120c538d771e5ef811f98c4d8c2031a4bb9cce93eae36a63e1fcbdce4773932d"},{"id":"p29","no":29,"act":3,"group":"3-A","map":"dress","type":"num","weight":"light","title":"문제 29(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p29.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 29 힌트 1단계 — 살짝 방향만, 미정)","(문제 29 힌트 2단계 — 더 구체적으로, 미정)","(문제 29 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 29(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p30","no":30,"act":3,"group":"3-B","map":"dress","type":"use","weight":"light","title":"문제 30(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":"pz_p30.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 30 힌트 1단계 — 살짝 방향만, 미정)","(문제 30 힌트 2단계 — 더 구체적으로, 미정)","(문제 30 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:3-A"],"needItem":"tool3","rewardNote":"보상 30(미정)"},{"id":"p31","no":31,"act":3,"group":"3-B","map":"dress","type":"order","weight":"light","title":"문제 31(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 31 힌트 1단계 — 살짝 방향만, 미정)","(문제 31 힌트 2단계 — 더 구체적으로, 미정)","(문제 31 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:3-A"],"rewardNote":"보상 31(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p32","no":32,"act":3,"group":"3-B","map":"dress","type":"qr","weight":"light","title":"문제 32(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 32 힌트 1단계 — 살짝 방향만, 미정)","(문제 32 힌트 2단계 — 더 구체적으로, 미정)","(문제 32 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:3-A"],"rewardNote":"보상 32(미정)","hashes":["ebd914c474cbb43f7508b09b6805785ae672f008a5913739dca3e3e369600875"]},{"id":"p33","no":33,"act":3,"group":"3-C","map":"dress","type":"slider","weight":"brain","title":"문제 33(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 33 힌트 1단계 — 살짝 방향만, 미정)","(문제 33 힌트 2단계 — 더 구체적으로, 미정)","(문제 33 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:3-B"],"rewardNote":"보상 33(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p34","no":34,"act":3,"group":"3-C","map":"dress","type":"input","weight":"light","title":"문제 34(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p34.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 34 힌트 1단계 — 살짝 방향만, 미정)","(문제 34 힌트 2단계 — 더 구체적으로, 미정)","(문제 34 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:3-B"],"rewardNote":"보상 34(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p35","no":35,"act":3,"group":"3-C","map":"dress","type":"alpha","weight":"light","title":"문제 35(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":"pz_p35.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 35 힌트 1단계 — 살짝 방향만, 미정)","(문제 35 힌트 2단계 — 더 구체적으로, 미정)","(문제 35 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:3-B"],"rewardNote":"보상 35(미정)","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"},{"id":"p36","no":36,"act":3,"group":"3-D","map":"dress","type":"confirm","weight":"light","title":"문제 36(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":"pz_p36.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 36 힌트 1단계 — 살짝 방향만, 미정)","(문제 36 힌트 2단계 — 더 구체적으로, 미정)","(문제 36 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":["g:3-C"],"rewardNote":"보상 36(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p37","no":37,"act":3,"group":"3-D","map":"dress","type":"pattern","weight":"brain","title":"문제 37(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p37.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 37 힌트 1단계 — 살짝 방향만, 미정)","(문제 37 힌트 2단계 — 더 구체적으로, 미정)","(문제 37 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:3-C"],"finale":true,"give":"digit3","hash":"3894906415338637c56c6c8edeaf7dc4529b953ad24dd0be724b5d91ebbed515"},{"id":"p38","no":38,"act":4,"group":"4-A","map":"bed","type":"find","weight":"light","title":"문제 38(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p38.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 38 힌트 1단계 — 살짝 방향만, 미정)","(문제 38 힌트 2단계 — 더 구체적으로, 미정)","(문제 38 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool4"},{"id":"p39","no":39,"act":4,"group":"4-A","map":"bed","type":"confirm","weight":"light","title":"문제 39(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p39.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 39 힌트 1단계 — 살짝 방향만, 미정)","(문제 39 힌트 2단계 — 더 구체적으로, 미정)","(문제 39 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 39(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p40","no":40,"act":4,"group":"4-A","map":"bed","type":"icon","weight":"light","title":"문제 40(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p40.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 40 힌트 1단계 — 살짝 방향만, 미정)","(문제 40 힌트 2단계 — 더 구체적으로, 미정)","(문제 40 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 40(미정)","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p41","no":41,"act":4,"group":"4-B","map":"bed","type":"use","weight":"light","title":"문제 41(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p41.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 41 힌트 1단계 — 살짝 방향만, 미정)","(문제 41 힌트 2단계 — 더 구체적으로, 미정)","(문제 41 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:4-A"],"needItem":"tool4","rewardNote":"보상 41(미정)"},{"id":"p42","no":42,"act":4,"group":"4-B","map":"bed","type":"match","weight":"light","title":"문제 42(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 42 힌트 1단계 — 살짝 방향만, 미정)","(문제 42 힌트 2단계 — 더 구체적으로, 미정)","(문제 42 힌트 3단계 — 사실상 정답, 미정)"],"left":[{"id":"a","label":"왼쪽 1(미정)"},{"id":"b","label":"왼쪽 2(미정)"},{"id":"c","label":"왼쪽 3(미정)"}],"right":[{"id":"x","label":"오른쪽 1(미정)"},{"id":"y","label":"오른쪽 2(미정)"},{"id":"z","label":"오른쪽 3(미정)"}],"requires":["g:4-A"],"rewardNote":"보상 42(미정)","hash":"93c536a71e413da19c1955064e26b440984f10d5fcd0df279c6599bae45e0162"},{"id":"p43","no":43,"act":4,"group":"4-B","map":"bed","type":"color","weight":"light","title":"문제 43(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":"pz_p43.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 43 힌트 1단계 — 살짝 방향만, 미정)","(문제 43 힌트 2단계 — 더 구체적으로, 미정)","(문제 43 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:4-A"],"rewardNote":"보상 43(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p44","no":44,"act":4,"group":"4-B","map":"bed","type":"num","weight":"light","title":"문제 44(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p44.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 44 힌트 1단계 — 살짝 방향만, 미정)","(문제 44 힌트 2단계 — 더 구체적으로, 미정)","(문제 44 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:4-A"],"rewardNote":"보상 44(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p45","no":45,"act":4,"group":"4-C","map":"bed","type":"clock","weight":"light","title":"문제 45(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 45 힌트 1단계 — 살짝 방향만, 미정)","(문제 45 힌트 2단계 — 더 구체적으로, 미정)","(문제 45 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:4-B"],"rewardNote":"보상 45(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p46","no":46,"act":4,"group":"4-C","map":"bed","type":"input","weight":"brain","title":"문제 46(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p46.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 46 힌트 1단계 — 살짝 방향만, 미정)","(문제 46 힌트 2단계 — 더 구체적으로, 미정)","(문제 46 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:4-B"],"rewardNote":"보상 46(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p47","no":47,"act":4,"group":"4-C","map":"bed","type":"order","weight":"brain","title":"문제 47(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 47 힌트 1단계 — 살짝 방향만, 미정)","(문제 47 힌트 2단계 — 더 구체적으로, 미정)","(문제 47 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:4-B"],"rewardNote":"보상 47(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p48","no":48,"act":4,"group":"4-D","map":"bed","type":"confirm","weight":"light","title":"문제 48(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":"pz_p48.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 48 힌트 1단계 — 살짝 방향만, 미정)","(문제 48 힌트 2단계 — 더 구체적으로, 미정)","(문제 48 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":["g:4-C"],"rewardNote":"보상 48(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p49","no":49,"act":4,"group":"4-D","map":"bed","type":"slider","weight":"light","title":"문제 49(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 49 힌트 1단계 — 살짝 방향만, 미정)","(문제 49 힌트 2단계 — 더 구체적으로, 미정)","(문제 49 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:4-C"],"rewardNote":"보상 49(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p50","no":50,"act":4,"group":"4-D","map":"bed","type":"alpha","weight":"brain","title":"문제 50(미정)","spot":{"x":6,"y":73,"w":26,"h":10},"img":"pz_p50.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 50 힌트 1단계 — 살짝 방향만, 미정)","(문제 50 힌트 2단계 — 더 구체적으로, 미정)","(문제 50 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:4-C"],"finale":true,"give":"digit4","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"}],"safe":{"id":"safe","title":"크리스마스 금고","map":"bed","type":"num","spot":{"x":30,"y":84,"w":40,"h":8},"img":"pz_safe.svg","cells":[{"x":13.5,"y":50,"w":16,"h":18},{"x":32.5,"y":50,"w":16,"h":18},{"x":51.5,"y":50,"w":16,"h":18},{"x":70.5,"y":50,"w":16,"h":18}],"caption":"(금고 관찰 문구 자리 — 미정)","hints":["(금고 힌트 1단계 — 미정)","(금고 힌트 2단계 — 미정)","(금고 힌트 3단계 — 사실상 정답, 미정)"],"hash":"c82184554dbfd796e6c63d894894045f8646a40501e098ce8d35c9b1fef1cd88"},"story":{"opening":["photo:(인형 사진)","(오프닝 문구 자리 — 시작 상황 설명, 미정)"],"actStart":{"1":"1막 — 현관·주방","2":"2막 — 거실","3":"3막 — 드레스룸·욕실","4":"4막 — 침실"},"actEnd":"(막 마무리 문구 자리 — 미정)","breakTitle":"잠깐 쉬어가기","breakBody":"케이크·음료 타임 (문구 미정)\n준비되면 아래 버튼으로 3막을 시작해.","breakButton":"3막 시작하기","safeAppear":"침실 어딘가에 금고가 나타났다. (문구 미정)","ending":[{"emoji":"🎁","txt":"(엔딩 문구 1 자리 — 미정)"},{"emoji":"🎄","txt":"(엔딩 문구 2 자리 — 미정)"}],"clearTitle":"GAME CLEAR!!","clearHead":"메리 크리스마스!","clearBody":"(클리어 문구 자리 — 미정)","showStats":false,"gift":["(선물 위치 안내 문구 자리 — 미정)","(예: ○○ 근처를 확인해 줘)"]},"hostHash":"8192169d9b66a18cad0942cf82178d5eba091224a79b6c4c936ae670356a83fd"};
+window.GAME = {"title":"치이카와 크리스마스 탈출기","icons":[{"id":"tree","label":"트리","emoji":"🎄"},{"id":"star","label":"별","emoji":"⭐"},{"id":"bell","label":"종","emoji":"🔔"},{"id":"gift","label":"선물","emoji":"🎁"},{"id":"snow","label":"눈","emoji":"❄️"},{"id":"sock","label":"양말","emoji":"🧦"}],"colors":[{"id":"red","label":"빨강","hex":"#d0605c"},{"id":"green","label":"초록","hex":"#5bbf7a"},{"id":"blue","label":"파랑","hex":"#5aa0e8"},{"id":"yellow","label":"노랑","hex":"#e8c95a"},{"id":"white","label":"하양","hex":"#f2f2f4"},{"id":"purple","label":"보라","hex":"#a07ad8"}],"mapOrder":["entry","living","dress","bed"],"maps":{"entry":{"name":"현관·주방","act":1,"img":"map_entry.svg","nw":900,"nh":1600},"living":{"name":"거실","act":2,"img":"map_living.svg","nw":900,"nh":1600},"dress":{"name":"드레스룸·욕실","act":3,"img":"map_dress.svg","nw":900,"nh":1600},"bed":{"name":"침실","act":4,"img":"map_bed.svg","nw":900,"nh":1600}},"items":{"tool1":{"name":"물건 1(미정)","emoji":"📦"},"tool2":{"name":"물건 2(미정)","emoji":"📦"},"tool3":{"name":"물건 3(미정)","emoji":"📦"},"tool4":{"name":"물건 4(미정)","emoji":"📦"},"digit1":{"name":"숫자 카드 1","digit":"1","zoomText":"1막에서 얻은 숫자."},"digit2":{"name":"숫자 카드 2","digit":"2","zoomText":"2막에서 얻은 숫자."},"digit3":{"name":"숫자 카드 3","digit":"3","zoomText":"3막에서 얻은 숫자."},"digit4":{"name":"숫자 카드 4","digit":"4","zoomText":"4막에서 얻은 숫자."}},"puzzles":[{"id":"p01","no":1,"act":1,"group":"1-A","map":"entry","type":"find","weight":"light","title":"문제 1(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p01.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 1 힌트 1단계 — 살짝 방향만, 미정)","(문제 1 힌트 2단계 — 더 구체적으로, 미정)","(문제 1 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool1"},{"id":"p02","no":2,"act":1,"group":"1-A","map":"entry","type":"confirm","weight":"light","title":"문제 2(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p02.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 2 힌트 1단계 — 살짝 방향만, 미정)","(문제 2 힌트 2단계 — 더 구체적으로, 미정)","(문제 2 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 2(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p03","no":3,"act":1,"group":"1-A","map":"entry","type":"num","weight":"light","title":"문제 3(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p03.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 3 힌트 1단계 — 살짝 방향만, 미정)","(문제 3 힌트 2단계 — 더 구체적으로, 미정)","(문제 3 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 3(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p04","no":4,"act":1,"group":"1-A","map":"entry","type":"input","weight":"light","title":"문제 4(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p04.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 4 힌트 1단계 — 살짝 방향만, 미정)","(문제 4 힌트 2단계 — 더 구체적으로, 미정)","(문제 4 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":[],"rewardNote":"보상 4(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p05","no":5,"act":1,"group":"1-B","map":"entry","type":"use","weight":"light","title":"문제 5(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":"pz_p05.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 5 힌트 1단계 — 살짝 방향만, 미정)","(문제 5 힌트 2단계 — 더 구체적으로, 미정)","(문제 5 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:1-A"],"needItem":"tool1","rewardNote":"보상 5(미정)"},{"id":"p06","no":6,"act":1,"group":"1-B","map":"entry","type":"qr","weight":"light","title":"문제 6(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 6 힌트 1단계 — 살짝 방향만, 미정)","(문제 6 힌트 2단계 — 더 구체적으로, 미정)","(문제 6 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-A"],"rewardNote":"보상 6(미정)","hashes":["ebd914c474cbb43f7508b09b6805785ae672f008a5913739dca3e3e369600875"]},{"id":"p07","no":7,"act":1,"group":"1-B","map":"entry","type":"arrow","weight":"light","title":"문제 7(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p07.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 7 힌트 1단계 — 살짝 방향만, 미정)","(문제 7 힌트 2단계 — 더 구체적으로, 미정)","(문제 7 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-A"],"rewardNote":"보상 7(미정)","len":5,"hash":"120c538d771e5ef811f98c4d8c2031a4bb9cce93eae36a63e1fcbdce4773932d"},{"id":"p08","no":8,"act":1,"group":"1-C","map":"entry","type":"icon","weight":"light","title":"문제 8(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":"pz_p08.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 8 힌트 1단계 — 살짝 방향만, 미정)","(문제 8 힌트 2단계 — 더 구체적으로, 미정)","(문제 8 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:1-B"],"rewardNote":"보상 8(미정)","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p09","no":9,"act":1,"group":"1-C","map":"entry","type":"color","weight":"light","title":"문제 9(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p09.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 9 힌트 1단계 — 살짝 방향만, 미정)","(문제 9 힌트 2단계 — 더 구체적으로, 미정)","(문제 9 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:1-B"],"rewardNote":"보상 9(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p10","no":10,"act":1,"group":"1-C","map":"entry","type":"order","weight":"brain","title":"문제 10(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 10 힌트 1단계 — 살짝 방향만, 미정)","(문제 10 힌트 2단계 — 더 구체적으로, 미정)","(문제 10 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:1-B"],"rewardNote":"보상 10(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p11","no":11,"act":1,"group":"1-D","map":"entry","type":"clock","weight":"light","title":"문제 11(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 11 힌트 1단계 — 살짝 방향만, 미정)","(문제 11 힌트 2단계 — 더 구체적으로, 미정)","(문제 11 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:1-C"],"rewardNote":"보상 11(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p12","no":12,"act":1,"group":"1-D","map":"entry","type":"num","weight":"brain","title":"문제 12(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p12.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 12 힌트 1단계 — 살짝 방향만, 미정)","(문제 12 힌트 2단계 — 더 구체적으로, 미정)","(문제 12 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:1-C"],"finale":true,"give":"digit1","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p13","no":13,"act":2,"group":"2-A","map":"living","type":"find","weight":"light","title":"문제 13(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p13.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 13 힌트 1단계 — 살짝 방향만, 미정)","(문제 13 힌트 2단계 — 더 구체적으로, 미정)","(문제 13 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool2"},{"id":"p14","no":14,"act":2,"group":"2-A","map":"living","type":"confirm","weight":"light","title":"문제 14(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p14.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 14 힌트 1단계 — 살짝 방향만, 미정)","(문제 14 힌트 2단계 — 더 구체적으로, 미정)","(문제 14 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 14(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p15","no":15,"act":2,"group":"2-A","map":"living","type":"alpha","weight":"light","title":"문제 15(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p15.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 15 힌트 1단계 — 살짝 방향만, 미정)","(문제 15 힌트 2단계 — 더 구체적으로, 미정)","(문제 15 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 15(미정)","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"},{"id":"p16","no":16,"act":2,"group":"2-B","map":"living","type":"use","weight":"light","title":"문제 16(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p16.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 16 힌트 1단계 — 살짝 방향만, 미정)","(문제 16 힌트 2단계 — 더 구체적으로, 미정)","(문제 16 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:2-A"],"needItem":"tool2","rewardNote":"보상 16(미정)"},{"id":"p17","no":17,"act":2,"group":"2-B","map":"living","type":"match","weight":"brain","title":"문제 17(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 17 힌트 1단계 — 살짝 방향만, 미정)","(문제 17 힌트 2단계 — 더 구체적으로, 미정)","(문제 17 힌트 3단계 — 사실상 정답, 미정)"],"left":[{"id":"a","label":"왼쪽 1(미정)"},{"id":"b","label":"왼쪽 2(미정)"},{"id":"c","label":"왼쪽 3(미정)"}],"right":[{"id":"x","label":"오른쪽 1(미정)"},{"id":"y","label":"오른쪽 2(미정)"},{"id":"z","label":"오른쪽 3(미정)"}],"requires":["g:2-A"],"rewardNote":"보상 17(미정)","hash":"93c536a71e413da19c1955064e26b440984f10d5fcd0df279c6599bae45e0162"},{"id":"p18","no":18,"act":2,"group":"2-B","map":"living","type":"slider","weight":"light","title":"문제 18(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 18 힌트 1단계 — 살짝 방향만, 미정)","(문제 18 힌트 2단계 — 더 구체적으로, 미정)","(문제 18 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:2-A"],"rewardNote":"보상 18(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p19","no":19,"act":2,"group":"2-B","map":"living","type":"num","weight":"light","title":"문제 19(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p19.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 19 힌트 1단계 — 살짝 방향만, 미정)","(문제 19 힌트 2단계 — 더 구체적으로, 미정)","(문제 19 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:2-A"],"rewardNote":"보상 19(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p20","no":20,"act":2,"group":"2-C","map":"living","type":"pattern","weight":"light","title":"문제 20(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":"pz_p20.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 20 힌트 1단계 — 살짝 방향만, 미정)","(문제 20 힌트 2단계 — 더 구체적으로, 미정)","(문제 20 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:2-B"],"rewardNote":"보상 20(미정)","hash":"3894906415338637c56c6c8edeaf7dc4529b953ad24dd0be724b5d91ebbed515"},{"id":"p21","no":21,"act":2,"group":"2-C","map":"living","type":"input","weight":"light","title":"문제 21(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p21.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 21 힌트 1단계 — 살짝 방향만, 미정)","(문제 21 힌트 2단계 — 더 구체적으로, 미정)","(문제 21 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:2-B"],"rewardNote":"보상 21(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p22","no":22,"act":2,"group":"2-C","map":"living","type":"color","weight":"light","title":"문제 22(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":"pz_p22.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 22 힌트 1단계 — 살짝 방향만, 미정)","(문제 22 힌트 2단계 — 더 구체적으로, 미정)","(문제 22 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:2-B"],"rewardNote":"보상 22(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p23","no":23,"act":2,"group":"2-D","map":"living","type":"clock","weight":"brain","title":"문제 23(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 23 힌트 1단계 — 살짝 방향만, 미정)","(문제 23 힌트 2단계 — 더 구체적으로, 미정)","(문제 23 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:2-C"],"rewardNote":"보상 23(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p24","no":24,"act":2,"group":"2-D","map":"living","type":"nfc","weight":"light","title":"문제 24(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p24.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 24 힌트 1단계 — 살짝 방향만, 미정)","(문제 24 힌트 2단계 — 더 구체적으로, 미정)","(문제 24 힌트 3단계 — 사실상 정답, 미정)"],"ask":"태그가 안 읽히면 태그 옆에 적힌 낱말을 적어 줘","placeholder":"태그 옆 낱말","button":"확인","requires":["g:2-C"],"rewardNote":"보상 24(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"],"tagHash":"8daef6c6906a72e944b0dc94024175a6de1d5986437771ea3dfeaa8c7386b790"},{"id":"p25","no":25,"act":2,"group":"2-D","map":"living","type":"icon","weight":"brain","title":"문제 25(미정)","spot":{"x":6,"y":73,"w":26,"h":10},"img":"pz_p25.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 25 힌트 1단계 — 살짝 방향만, 미정)","(문제 25 힌트 2단계 — 더 구체적으로, 미정)","(문제 25 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:2-C"],"finale":true,"give":"digit2","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p26","no":26,"act":3,"group":"3-A","map":"dress","type":"find","weight":"light","title":"문제 26(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p26.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 26 힌트 1단계 — 살짝 방향만, 미정)","(문제 26 힌트 2단계 — 더 구체적으로, 미정)","(문제 26 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool3"},{"id":"p27","no":27,"act":3,"group":"3-A","map":"dress","type":"confirm","weight":"light","title":"문제 27(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p27.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 27 힌트 1단계 — 살짝 방향만, 미정)","(문제 27 힌트 2단계 — 더 구체적으로, 미정)","(문제 27 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 27(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p28","no":28,"act":3,"group":"3-A","map":"dress","type":"arrow","weight":"light","title":"문제 28(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p28.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 28 힌트 1단계 — 살짝 방향만, 미정)","(문제 28 힌트 2단계 — 더 구체적으로, 미정)","(문제 28 힌트 3단계 — 사실상 정답, 미정)"],"requires":[],"rewardNote":"보상 28(미정)","len":5,"hash":"120c538d771e5ef811f98c4d8c2031a4bb9cce93eae36a63e1fcbdce4773932d"},{"id":"p29","no":29,"act":3,"group":"3-A","map":"dress","type":"num","weight":"light","title":"문제 29(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p29.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 29 힌트 1단계 — 살짝 방향만, 미정)","(문제 29 힌트 2단계 — 더 구체적으로, 미정)","(문제 29 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 29(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p30","no":30,"act":3,"group":"3-B","map":"dress","type":"use","weight":"light","title":"문제 30(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":"pz_p30.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 30 힌트 1단계 — 살짝 방향만, 미정)","(문제 30 힌트 2단계 — 더 구체적으로, 미정)","(문제 30 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:3-A"],"needItem":"tool3","rewardNote":"보상 30(미정)"},{"id":"p31","no":31,"act":3,"group":"3-B","map":"dress","type":"order","weight":"light","title":"문제 31(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 31 힌트 1단계 — 살짝 방향만, 미정)","(문제 31 힌트 2단계 — 더 구체적으로, 미정)","(문제 31 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:3-A"],"rewardNote":"보상 31(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p32","no":32,"act":3,"group":"3-B","map":"dress","type":"qr","weight":"light","title":"문제 32(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 32 힌트 1단계 — 살짝 방향만, 미정)","(문제 32 힌트 2단계 — 더 구체적으로, 미정)","(문제 32 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:3-A"],"rewardNote":"보상 32(미정)","hashes":["ebd914c474cbb43f7508b09b6805785ae672f008a5913739dca3e3e369600875"]},{"id":"p33","no":33,"act":3,"group":"3-C","map":"dress","type":"slider","weight":"brain","title":"문제 33(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 33 힌트 1단계 — 살짝 방향만, 미정)","(문제 33 힌트 2단계 — 더 구체적으로, 미정)","(문제 33 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:3-B"],"rewardNote":"보상 33(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p34","no":34,"act":3,"group":"3-C","map":"dress","type":"input","weight":"light","title":"문제 34(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p34.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 34 힌트 1단계 — 살짝 방향만, 미정)","(문제 34 힌트 2단계 — 더 구체적으로, 미정)","(문제 34 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:3-B"],"rewardNote":"보상 34(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p35","no":35,"act":3,"group":"3-C","map":"dress","type":"alpha","weight":"light","title":"문제 35(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":"pz_p35.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 35 힌트 1단계 — 살짝 방향만, 미정)","(문제 35 힌트 2단계 — 더 구체적으로, 미정)","(문제 35 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:3-B"],"rewardNote":"보상 35(미정)","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"},{"id":"p36","no":36,"act":3,"group":"3-D","map":"dress","type":"confirm","weight":"light","title":"문제 36(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":"pz_p36.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 36 힌트 1단계 — 살짝 방향만, 미정)","(문제 36 힌트 2단계 — 더 구체적으로, 미정)","(문제 36 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":["g:3-C"],"rewardNote":"보상 36(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p37","no":37,"act":3,"group":"3-D","map":"dress","type":"pattern","weight":"brain","title":"문제 37(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":"pz_p37.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 37 힌트 1단계 — 살짝 방향만, 미정)","(문제 37 힌트 2단계 — 더 구체적으로, 미정)","(문제 37 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:3-C"],"finale":true,"give":"digit3","hash":"3894906415338637c56c6c8edeaf7dc4529b953ad24dd0be724b5d91ebbed515"},{"id":"p38","no":38,"act":4,"group":"4-A","map":"bed","type":"find","weight":"light","title":"문제 38(미정)","spot":{"x":6,"y":25,"w":26,"h":10},"img":"pz_p38.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 38 힌트 1단계 — 살짝 방향만, 미정)","(문제 38 힌트 2단계 — 더 구체적으로, 미정)","(문제 38 힌트 3단계 — 사실상 정답, 미정)"],"pick":{"x":34,"y":46,"w":32,"h":26},"requires":[],"give":"tool4"},{"id":"p39","no":39,"act":4,"group":"4-A","map":"bed","type":"confirm","weight":"light","title":"문제 39(미정)","spot":{"x":37,"y":25,"w":26,"h":10},"img":"pz_p39.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 39 힌트 1단계 — 살짝 방향만, 미정)","(문제 39 힌트 2단계 — 더 구체적으로, 미정)","(문제 39 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":[],"rewardNote":"보상 39(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p40","no":40,"act":4,"group":"4-A","map":"bed","type":"icon","weight":"light","title":"문제 40(미정)","spot":{"x":68,"y":25,"w":26,"h":10},"img":"pz_p40.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 40 힌트 1단계 — 살짝 방향만, 미정)","(문제 40 힌트 2단계 — 더 구체적으로, 미정)","(문제 40 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":[],"rewardNote":"보상 40(미정)","hash":"47c26ce8cdf195443c8ea938b078d465e208b51d527c238b5ed979db3ec7f04b"},{"id":"p41","no":41,"act":4,"group":"4-B","map":"bed","type":"use","weight":"light","title":"문제 41(미정)","spot":{"x":6,"y":37,"w":26,"h":10},"img":"pz_p41.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 41 힌트 1단계 — 살짝 방향만, 미정)","(문제 41 힌트 2단계 — 더 구체적으로, 미정)","(문제 41 힌트 3단계 — 사실상 정답, 미정)"],"useAt":{"x":30,"y":44,"w":40,"h":30},"requires":["g:4-A"],"needItem":"tool4","rewardNote":"보상 41(미정)"},{"id":"p42","no":42,"act":4,"group":"4-B","map":"bed","type":"match","weight":"light","title":"문제 42(미정)","spot":{"x":37,"y":37,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 42 힌트 1단계 — 살짝 방향만, 미정)","(문제 42 힌트 2단계 — 더 구체적으로, 미정)","(문제 42 힌트 3단계 — 사실상 정답, 미정)"],"left":[{"id":"a","label":"왼쪽 1(미정)"},{"id":"b","label":"왼쪽 2(미정)"},{"id":"c","label":"왼쪽 3(미정)"}],"right":[{"id":"x","label":"오른쪽 1(미정)"},{"id":"y","label":"오른쪽 2(미정)"},{"id":"z","label":"오른쪽 3(미정)"}],"requires":["g:4-A"],"rewardNote":"보상 42(미정)","hash":"93c536a71e413da19c1955064e26b440984f10d5fcd0df279c6599bae45e0162"},{"id":"p43","no":43,"act":4,"group":"4-B","map":"bed","type":"color","weight":"light","title":"문제 43(미정)","spot":{"x":68,"y":37,"w":26,"h":10},"img":"pz_p43.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 43 힌트 1단계 — 살짝 방향만, 미정)","(문제 43 힌트 2단계 — 더 구체적으로, 미정)","(문제 43 힌트 3단계 — 사실상 정답, 미정)"],"requires":["g:4-A"],"rewardNote":"보상 43(미정)","len":4,"hash":"74b1f67d979c736ee619bebe2a899465495bf2cde3fb85843cbd325f7289a784"},{"id":"p44","no":44,"act":4,"group":"4-B","map":"bed","type":"num","weight":"light","title":"문제 44(미정)","spot":{"x":6,"y":49,"w":26,"h":10},"img":"pz_p44.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 44 힌트 1단계 — 살짝 방향만, 미정)","(문제 44 힌트 2단계 — 더 구체적으로, 미정)","(문제 44 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":13.5,"y":58,"w":16,"h":16},{"x":32.5,"y":58,"w":16,"h":16},{"x":51.5,"y":58,"w":16,"h":16},{"x":70.5,"y":58,"w":16,"h":16}],"requires":["g:4-A"],"rewardNote":"보상 44(미정)","hash":"76d638742f4d9a5f4345067f8fdf40ec22b7ce5976c925d960c4aa071d63ff86"},{"id":"p45","no":45,"act":4,"group":"4-C","map":"bed","type":"clock","weight":"light","title":"문제 45(미정)","spot":{"x":37,"y":49,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 45 힌트 1단계 — 살짝 방향만, 미정)","(문제 45 힌트 2단계 — 더 구체적으로, 미정)","(문제 45 힌트 3단계 — 사실상 정답, 미정)"],"step":5,"requires":["g:4-B"],"rewardNote":"보상 45(미정)","hash":"cd25df6bd7e35a1cd669e08107c83c8d5b2f4869d367bd2ab44f15c47b2e2855"},{"id":"p46","no":46,"act":4,"group":"4-C","map":"bed","type":"input","weight":"brain","title":"문제 46(미정)","spot":{"x":68,"y":49,"w":26,"h":10},"img":"pz_p46.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 46 힌트 1단계 — 살짝 방향만, 미정)","(문제 46 힌트 2단계 — 더 구체적으로, 미정)","(문제 46 힌트 3단계 — 사실상 정답, 미정)"],"ask":"(질문 문구 자리 — 미정)","placeholder":"답을 적어 줘","inputMode":"text","requires":["g:4-B"],"rewardNote":"보상 46(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2","17c0b7bbef4345dbcd186e8d205c1c1dc00f2c20b53e9d484b3ea710fd096a9f"]},{"id":"p47","no":47,"act":4,"group":"4-C","map":"bed","type":"order","weight":"brain","title":"문제 47(미정)","spot":{"x":6,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 47 힌트 1단계 — 살짝 방향만, 미정)","(문제 47 힌트 2단계 — 더 구체적으로, 미정)","(문제 47 힌트 3단계 — 사실상 정답, 미정)"],"cards":[{"id":"c1","label":"카드 1(미정)"},{"id":"c2","label":"카드 2(미정)"},{"id":"c3","label":"카드 3(미정)"},{"id":"c4","label":"카드 4(미정)"}],"requires":["g:4-B"],"rewardNote":"보상 47(미정)","hash":"3a16e18ea8ea81618e2918e259da2e39d292e474725b6edbd899bbb9012292a3"},{"id":"p48","no":48,"act":4,"group":"4-D","map":"bed","type":"confirm","weight":"light","title":"문제 48(미정)","spot":{"x":37,"y":61,"w":26,"h":10},"img":"pz_p48.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 48 힌트 1단계 — 살짝 방향만, 미정)","(문제 48 힌트 2단계 — 더 구체적으로, 미정)","(문제 48 힌트 3단계 — 사실상 정답, 미정)"],"ask":"찾은 낱말(또는 숫자)을 적어 줘","placeholder":"찾은 것","inputMode":"text","button":"찾았어요","requires":["g:4-C"],"rewardNote":"보상 48(미정)","hashes":["879f84566d583bf5773a342c07a7a702b9653dbf3068ef72fa56963e80a606a2"]},{"id":"p49","no":49,"act":4,"group":"4-D","map":"bed","type":"slider","weight":"light","title":"문제 49(미정)","spot":{"x":68,"y":61,"w":26,"h":10},"img":null,"caption":"(관찰 문구 자리 — 미정)","hints":["(문제 49 힌트 1단계 — 살짝 방향만, 미정)","(문제 49 힌트 2단계 — 더 구체적으로, 미정)","(문제 49 힌트 3단계 — 사실상 정답, 미정)"],"sliders":[{"label":"값 1(미정)","min":0,"max":9},{"label":"값 2(미정)","min":0,"max":9},{"label":"값 3(미정)","min":0,"max":9}],"showValue":true,"requires":["g:4-C"],"rewardNote":"보상 49(미정)","hash":"3e58f97a5c6492ffcc074f9050e2d6cf878eef595ff9b4f9fdc1afd961ffdf3e"},{"id":"p50","no":50,"act":4,"group":"4-D","map":"bed","type":"alpha","weight":"brain","title":"문제 50(미정)","spot":{"x":6,"y":73,"w":26,"h":10},"img":"pz_p50.svg","caption":"(관찰 문구 자리 — 미정)","hints":["(문제 50 힌트 1단계 — 살짝 방향만, 미정)","(문제 50 힌트 2단계 — 더 구체적으로, 미정)","(문제 50 힌트 3단계 — 사실상 정답, 미정)"],"cells":[{"x":23,"y":58,"w":16,"h":16},{"x":42,"y":58,"w":16,"h":16},{"x":61,"y":58,"w":16,"h":16}],"requires":["g:4-C"],"finale":true,"give":"digit4","hash":"e5526f9478c8d71c60fa6ff754d84505138751d876be19e394bdaf24ca3b7303"}],"safe":{"id":"safe","title":"크리스마스 금고","map":"bed","type":"num","spot":{"x":30,"y":84,"w":40,"h":8},"img":"pz_safe.svg","cells":[{"x":13.5,"y":50,"w":16,"h":18},{"x":32.5,"y":50,"w":16,"h":18},{"x":51.5,"y":50,"w":16,"h":18},{"x":70.5,"y":50,"w":16,"h":18}],"caption":"(금고 관찰 문구 자리 — 미정)","hints":["(금고 힌트 1단계 — 미정)","(금고 힌트 2단계 — 미정)","(금고 힌트 3단계 — 사실상 정답, 미정)"],"hash":"c82184554dbfd796e6c63d894894045f8646a40501e098ce8d35c9b1fef1cd88"},"story":{"opening":["photo:(인형 사진)","(오프닝 문구 자리 — 시작 상황 설명, 미정)"],"actStart":{"1":"1막 — 현관·주방","2":"2막 — 거실","3":"3막 — 드레스룸·욕실","4":"4막 — 침실"},"actEnd":"(막 마무리 문구 자리 — 미정)","breakTitle":"잠깐 쉬어가기","breakBody":"케이크·음료 타임 (문구 미정)\n준비되면 아래 버튼으로 3막을 시작해.","breakButton":"3막 시작하기","safeAppear":"침실 어딘가에 금고가 나타났다. (문구 미정)","ending":[{"emoji":"🎁","txt":"(엔딩 문구 1 자리 — 미정)"},{"emoji":"🎄","txt":"(엔딩 문구 2 자리 — 미정)"}],"clearTitle":"GAME CLEAR!!","clearHead":"메리 크리스마스!","clearBody":"(클리어 문구 자리 — 미정)","showStats":false,"gift":["(선물 위치 안내 문구 자리 — 미정)","(예: ○○ 근처를 확인해 줘)"]},"tvRepair":{"rows":3,"cols":4,"powerRow":0,"endRow":2,"fixed":[[0,2,"SE"],[2,0,"NE"]],"blocked":[],"board":{"0,0":"H","0,1":"H","1,0":"V","1,1":"SW","1,2":"V","1,3":"NW","2,1":"NW","2,2":"NE"},"inventory":[],"missing":["V","SW"],"title":"TV 뒷면","titleOn":"TV 화면","sub":"POWER 에서 회로까지 선을 이어 줘","statusOff":"전기가 아직 안 통해","statusOn":"전기가 통했다!","trayLabel":"보관함","trayEmptyTip":"보관함에서 조각을 먼저 골라 줘","fixedTip":"나사로 고정된 조각이라 못 빼","blockedTip":"여긴 망가진 칸이라 못 꽂아","gotPieces":"선 조각 2개를 얻었다!","guide":{"head":"TV 가 켜졌다!","lead":"이제 진짜 TV 로 가 볼 차례야","steps":[{"icon":"📺","text":"거실 TV 를 켜고 YouTube 앱을 열어"},{"icon":"👤","text":"왼쪽 메뉴에서 내 프로필(계정)을 골라"},{"icon":"🎞️","text":"'내 페이지' → '내 동영상' 으로 들어가"},{"icon":"▶️","text":"맨 위 영상을 틀고, 파란 것만 잘 봐"}],"foot":"❄ 파란 글씨만 믿어"}},"hostHash":"8192169d9b66a18cad0942cf82178d5eba091224a79b6c4c936ae670356a83fd"};
+;
+
+(function () {
+  "use strict";
+  var ROTATE = false;
+  var STEP_MS = 230;
+  var SHOW_PARTIAL = true;
+  var N = 1, E = 2, S = 4, W = 8;
+  var PIECES = { H: E | W, V: N | S, NE: N | E, NW: N | W, SE: S | E, SW: S | W };
+  var ORDER = ["H", "V", "NE", "NW", "SE", "SW"];
+  var ROT = { H: "V", V: "H", NE: "SE", SE: "SW", SW: "NW", NW: "NE" };
+  var DIRS = {}; DIRS[N] = [-1, 0]; DIRS[E] = [0, 1]; DIRS[S] = [1, 0]; DIRS[W] = [0, -1];
+  var OPP = {}; OPP[N] = S; OPP[S] = N; OPP[E] = W; OPP[W] = E;
+  var MID = {}; MID[N] = [50, 0]; MID[E] = [100, 50]; MID[S] = [50, 100]; MID[W] = [0, 50];
+  var CFG = null, st = null, root = null, opts = {}, toastT = 0;
+  function cfg() { return (window.GAME && window.GAME.tvRepair) || null; }
+  function k(r, c) { return r + "," + c; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function isFixed(key) { return CFG.fixed.some(function (f) { return k(f[0], f[1]) === key; }); }
+  function isBlocked(key) { return (CFG.blocked || []).some(function (b) { return k(b[0], b[1]) === key; }); }
+  function reset() {
+    var cells = {}, inv = {};
+    Object.keys(CFG.board).forEach(function (key) { cells[key] = CFG.board[key]; });
+    CFG.fixed.forEach(function (f) { cells[k(f[0], f[1])] = f[2]; });
+    (CFG.inventory || []).forEach(function (t) { inv[t] = (inv[t] || 0) + 1; });
+    var got = st && st.received;
+    st = { cells: cells, inv: inv, sel: null, received: false, solved: false, moves: 0 };
+    if (got) giveMissingPieces(true);
+  }
+  function trayTypes() {
+    var set = {};
+    Object.keys(CFG.board).forEach(function (key) { if (!isFixed(key)) set[CFG.board[key]] = 1; });
+    (CFG.inventory || []).concat(CFG.missing).forEach(function (t) { set[t] = 1; });
+    return ORDER.filter(function (t) { return set[t]; });
+  }
+  function trace() {
+    var r = CFG.powerRow, c = 0, from = W, path = [], seen = {};
+    for (;;) {
+      if (r < 0 || c < 0 || r >= CFG.rows || c >= CFG.cols) return { path: path, connected: false };
+      var key = k(r, c);
+      if (seen[key]) return { path: path, connected: false };
+      var t = st.cells[key];
+      if (!t || !(PIECES[t] & from)) return { path: path, connected: false };
+      seen[key] = 1;
+      var out = PIECES[t] & ~from;
+      path.push({ r: r, c: c, from: from, out: out });
+      if (r === CFG.endRow && c === CFG.cols - 1 && out === E) return { path: path, connected: true };
+      r += DIRS[out][0]; c += DIRS[out][1]; from = OPP[out];
+    }
+  }
+  function pieceSvg(t, extra) {
+    var m = PIECES[t], d = "";
+    [N, E, S, W].forEach(function (s) { if (m & s) d += "M50 50 L" + MID[s][0] + " " + MID[s][1] + " "; });
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<path class="wBed" d="' + d + '"/><path class="wCu" d="' + d + '"/>' + (extra || "") +
+      '<circle class="wJoint" cx="50" cy="50" r="7.5"/></svg>';
+  }
+  function build() {
+    root = el("div", "tvr");
+    root.id = "tvr";
+    var head = el("div", "tvrHead");
+    head.appendChild(el("div", "tvrTitle", CFG.title));
+    head.appendChild(el("div", "tvrSub", CFG.sub));
+    if (opts.onClose) {
+      var x = el("button", "tvrClose", "×"); x.setAttribute("aria-label", "닫기");
+      x.onclick = function () { close(); if (opts.onClose) opts.onClose(); };
+      head.appendChild(x);
+    }
+    root.appendChild(head);
+    var stage = el("div", "tvrStage"); stage.id = "tvrStage";
+    var flip = el("div", "tvrFlip"); flip.id = "tvrFlip";
+    var back = el("div", "tvrBack"); back.id = "tvrBack";
+    back.appendChild(el("div", "tvrVents", "<i></i><i></i><i></i><i></i><i></i><i></i><i></i>"));
+    ["tl", "tr", "bl", "br"].forEach(function (p) { back.appendChild(el("span", "tvrScrew " + p)); });
+    var label = el("div", "tvrLabel", '<b>CX-1225</b><span>AC 220V ~ 60Hz</span>');
+    back.appendChild(label);
+    var deck = el("div", "tvrDeck"); deck.id = "tvrDeck";
+    deck.style.setProperty("--rows", CFG.rows); deck.style.setProperty("--cols", CFG.cols);
+    var pw = el("div", "tvrPower", '<span class="tvrPlug"><i></i></span><b>POWER</b>'); pw.id = "tvrPower";
+    pw.style.gridRow = (CFG.powerRow + 1) + "";
+    deck.style.gridTemplateRows = "repeat(" + CFG.rows + ", var(--cell))";
+    deck.appendChild(pw);
+    var grid = el("div", "tvrGrid"); grid.id = "tvrGrid";
+    grid.style.gridTemplateColumns = "repeat(" + CFG.cols + ", var(--cell))";
+    grid.style.gridTemplateRows = "repeat(" + CFG.rows + ", var(--cell))";
+    for (var r = 0; r < CFG.rows; r++) for (var c = 0; c < CFG.cols; c++) {
+      var b = el("button", "tvrCell"); b.dataset.k = k(r, c); b.dataset.r = r; b.dataset.c = c;
+      b.setAttribute("aria-label", "슬롯 " + (r + 1) + "-" + (c + 1));
+      bindCell(b);
+      grid.appendChild(b);
+    }
+    deck.appendChild(grid);
+    var cb = el("div", "tvrBoard", '<i class="led"></i><i class="led"></i><i class="led"></i><b>회로</b><span class="chip"></span>');
+    cb.id = "tvrBoard";
+    cb.style.gridRow = (CFG.endRow + 1) + "";
+    deck.appendChild(cb);
+    back.appendChild(deck);
+    back.appendChild(el("div", "tvrStatus", "")).id = "tvrStatus";
+    flip.appendChild(back);
+    var front = el("div", "tvrFront"); front.id = "tvrFront";
+    var scr = el("div", "tvrScreen"); scr.id = "tvrScreen";
+    var g = CFG.guide, html = '<div class="tvgHead">' + g.head + '</div><div class="tvgLead">' + g.lead + '</div><ol class="tvgSteps">';
+    g.steps.forEach(function (s, i) {
+      html += '<li class="tvgStep"><span class="tvgNo">' + (i + 1) + '</span><span class="tvgIco">' + s.icon + '</span><span class="tvgTxt">' + s.text + '</span></li>';
+    });
+    html += '</ol><div class="tvgFoot">' + g.foot + '</div>';
+    scr.appendChild(el("div", "tvgWrap", html));
+    front.appendChild(scr);
+    front.appendChild(el("div", "tvrBrand", "Merry TV"));
+    flip.appendChild(front);
+    stage.appendChild(flip);
+    root.appendChild(stage);
+    var tray = el("div", "tvrTray"); tray.id = "tvrTray";
+    tray.appendChild(el("div", "tvrTrayLabel", CFG.trayLabel));
+    var row = el("div", "tvrTrayRow"); row.id = "tvrTrayRow";
+    trayTypes().forEach(function (t) {
+      var b = el("button", "tvrPiece"); b.dataset.t = t; b.setAttribute("aria-label", "조각 " + t);
+      b.innerHTML = pieceSvg(t) + '<span class="cnt"></span>';
+      b.onclick = function () { pick(t); };
+      row.appendChild(b);
+    });
+    tray.appendChild(row);
+    root.appendChild(tray);
+    var foot = el("div", "tvrFoot");
+    var rs = el("button", "tvrMini", "↺ 처음 상태로"); rs.id = "tvrReset";
+    rs.onclick = function () { if (st.solved) return; reset(); render(); };
+    foot.appendChild(rs);
+    var gv = el("button", "tvrMini tvrGive", "조각 받기(시험용)"); gv.id = "tvrGive";
+    gv.onclick = function () { giveMissingPieces(); };
+    foot.appendChild(gv);
+    root.appendChild(foot);
+    root.appendChild(el("div", "tvrToast")).id = "tvrToast";
+    document.body.appendChild(root);
+  }
+  function bindCell(b) {
+    var lp = 0, longDone = false;
+    if (ROTATE) {
+      b.addEventListener("pointerdown", function () { longDone = false; lp = setTimeout(function () { longDone = true; tapCell(b.dataset.k, "remove"); }, 500); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(lp); }); });
+    }
+    b.addEventListener("click", function () { if (longDone) { longDone = false; return; } tapCell(b.dataset.k); });
+  }
+  function toast(msg) {
+    var t = document.getElementById("tvrToast"); if (!t) return;
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 1600);
+  }
+  function buzz() { try { if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(12); } catch (e) {} }
+  function pick(t) {
+    if (st.solved) return;
+    if (!st.inv[t]) { toast("이 조각은 보관함에 없어"); return; }
+    st.sel = st.sel === t ? null : t;
+    render();
+  }
+  function tapCell(key, mode) {
+    if (st.solved) return;
+    if (isBlocked(key)) { toast(CFG.blockedTip); return; }
+    if (isFixed(key)) { toast(CFG.fixedTip); flashCell(key); return; }
+    var cur = st.cells[key];
+    if (cur) {
+      if (ROTATE && mode !== "remove") { st.cells[key] = ROT[cur]; }
+      else { delete st.cells[key]; st.inv[cur] = (st.inv[cur] || 0) + 1; }
+      st.moves++; buzz();
+    } else if (st.sel) {
+      st.cells[key] = st.sel; st.inv[st.sel]--; if (!st.inv[st.sel]) st.sel = null;
+      st.moves++; buzz();
+    } else { toast(CFG.trayEmptyTip); flashTray(); return; }
+    render();
+    var tr = trace();
+    if (tr.connected) solve(tr.path);
+  }
+  function flashCell(key) {
+    var b = root.querySelector('.tvrCell[data-k="' + key + '"]'); if (!b) return;
+    b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+  }
+  function flashTray() { var t = document.getElementById("tvrTrayRow"); t.classList.remove("nope"); void t.offsetWidth; t.classList.add("nope"); }
+  function render() {
+    var tr = trace(), live = {};
+    if (SHOW_PARTIAL && !st.solved) tr.path.forEach(function (p) { live[k(p.r, p.c)] = 1; });
+    var cells = root.querySelectorAll(".tvrCell");
+    for (var i = 0; i < cells.length; i++) {
+      var b = cells[i], key = b.dataset.k, t = st.cells[key];
+      b.classList.toggle("fixed", isFixed(key));
+      b.classList.toggle("blocked", isBlocked(key));
+      b.classList.toggle("has", !!t);
+      b.classList.toggle("warm", !!live[key]);
+      b.classList.toggle("ready", !t && !!st.sel && !isBlocked(key));
+      var want = (t || "") + (isBlocked(key) ? "#x" : "");
+      if (b.dataset.show !== want) {
+        b.dataset.show = want;
+        if (isBlocked(key)) b.innerHTML = '<span class="xMark"></span>';
+        else b.innerHTML = t ? pieceSvg(t) + (isFixed(key) ? '<span class="pin p1"></span><span class="pin p2"></span>' : "") : '<span class="sock"></span>';
+      }
+    }
+    root.querySelector("#tvrPower").classList.toggle("warm", SHOW_PARTIAL && tr.path.length > 0 && !st.solved);
+    var pcs = root.querySelectorAll(".tvrPiece");
+    for (var j = 0; j < pcs.length; j++) {
+      var p = pcs[j], n = st.inv[p.dataset.t] || 0;
+      p.querySelector(".cnt").textContent = "×" + n;
+      p.classList.toggle("empty", !n);
+      p.classList.toggle("sel", st.sel === p.dataset.t);
+      p.setAttribute("aria-pressed", st.sel === p.dataset.t ? "true" : "false");
+    }
+    var gv = document.getElementById("tvrGive"); if (gv) gv.hidden = st.received;
+    var s = document.getElementById("tvrStatus");
+    s.textContent = st.solved ? CFG.statusOn : CFG.statusOff;
+    s.classList.toggle("on", st.solved);
+  }
+  function solve(path) {
+    st.solved = true; st.sel = null;
+    render();
+    root.classList.add("solving");
+    var pw = root.querySelector("#tvrPower"); pw.classList.add("live");
+    path.forEach(function (p, i) {
+      var b = root.querySelector('.tvrCell[data-k="' + k(p.r, p.c) + '"]');
+      var a = MID[p.from], z = MID[p.out];
+      var flow = '<path class="wFlow" pathLength="100" style="animation-delay:' + ((i + 1) * STEP_MS) + 'ms" d="M' + a[0] + " " + a[1] + " L50 50 L" + z[0] + " " + z[1] + '"/>';
+      var svg = b.querySelector("svg");
+      svg.insertAdjacentHTML("beforeend", flow);
+      setTimeout(function () { b.classList.add("live"); }, (i + 1) * STEP_MS + STEP_MS * 0.6);
+    });
+    var tEnd = (path.length + 1) * STEP_MS;
+    setTimeout(function () { root.querySelector("#tvrBoard").classList.add("live"); }, tEnd);
+    setTimeout(function () { root.classList.add("tvOn"); var tt = root.querySelector(".tvrTitle"); if (tt && CFG.titleOn) tt.textContent = CFG.titleOn; }, tEnd + 700);
+    setTimeout(function () { root.classList.add("tvShow"); if (opts.onSolved) try { opts.onSolved(); } catch (e) {} }, tEnd + 700 + 900);
+  }
+  function giveMissingPieces(silent) {
+    if (!CFG) CFG = cfg();
+    if (!st) reset();
+    if (st.received) return false;
+    st.received = true;
+    CFG.missing.forEach(function (t) { st.inv[t] = (st.inv[t] || 0) + 1; });
+    if (root) { render(); if (!silent) toast(CFG.gotPieces); }
+    return true;
+  }
+  function open(o) {
+    opts = o || {};
+    CFG = cfg(); if (!CFG) return false;
+    if (root) close();
+    reset();
+    build(); render();
+    document.body.classList.add("tvrOpen");
+    return true;
+  }
+  function close() { if (root && root.parentNode) root.parentNode.removeChild(root); root = null; document.body.classList.remove("tvrOpen"); }
+  function direct() {
+    if (new URLSearchParams(location.search).get("mini") !== "tv") return false;
+    var intro = document.getElementById("intro"); if (intro) intro.style.display = "none";
+    return open({});
+  }
+  window.TVR = {
+    open: open, close: close, direct: direct, giveMissingPieces: function () { return giveMissingPieces(false); },
+    state: function () { var tr = st ? trace() : { path: [], connected: false };
+      return st ? { cells: JSON.parse(JSON.stringify(st.cells)), inv: JSON.parse(JSON.stringify(st.inv)), sel: st.sel, received: st.received,
+        solved: st.solved, moves: st.moves, traceLen: tr.path.length, connected: tr.connected } : null; },
+    _cfg: function () { return CFG; }
+  };
+})();
+
 ;
 
 (function () {
@@ -4710,6 +5096,7 @@ window.GAME = {"title":"치이카와 크리스마스 탈출기","icons":[{"id":"
     setSnow(snowPref(), false);
     buildDebug();
     sw();
+    if (window.TVR && window.TVR.direct()) return;
     var had = G.load();
     lastRaw = rawSave();
     if (had && S.started && D.maps[S.map]) resumeGame();
