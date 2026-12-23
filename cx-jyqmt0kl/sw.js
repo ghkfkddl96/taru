@@ -1,5 +1,5 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261223-1702";
+const CACHE = "chiikawa-CXE-20261223-1740";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -79,6 +79,7 @@ const PRECACHE = [
  "./img/g_microwave_empty.webp",
  "./img/g_microwave_open.webp",
  "./img/g_mirror_front.webp",
+ "./img/g_otdoor_open.webp",
  "./img/g_shelftop.webp",
  "./img/g_shelftop_lit.webp",
  "./img/g_stool_dolls_cold.webp",
@@ -88,6 +89,7 @@ const PRECACHE = [
  "./img/g_tvcab_mid.webp",
  "./img/g_tvcab_right.webp",
  "./img/g_tvstand_dolls.webp",
+ "./img/g_uppercab_bell.webp",
  "./img/g_uppercab_closed.webp",
  "./img/g_uppercab_open.webp",
  "./img/g_usagi.webp",
@@ -178,6 +180,14 @@ const PRECACHE = [
  "./img/m_deka.webp",
  "./img/m_deka_down.webp",
  "./img/m_handwarmer.webp",
+ "./img/orn_bell.webp",
+ "./img/orn_candy.webp",
+ "./img/orn_hook0.webp",
+ "./img/orn_hook1.webp",
+ "./img/orn_hook2.webp",
+ "./img/orn_hook3.webp",
+ "./img/orn_ribbon.webp",
+ "./img/orn_star.webp",
  "./img/p_a1_blanket.webp",
  "./img/p_a1_paper.webp",
  "./img/p_a1_sock.webp",
@@ -187,6 +197,7 @@ const PRECACHE = [
  "./img/p_cabkey.webp",
  "./img/p_g1_letter.webp",
  "./img/p_g2_cablock.webp",
+ "./img/p_g2_otdoor.webp",
  "./img/p_g3_usagi.webp",
  "./img/p_g4_cabmid.webp",
  "./img/p_g4_cabright.webp",
