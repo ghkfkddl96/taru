@@ -1,5 +1,5 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261223-1644";
+const CACHE = "chiikawa-CXE-20261223-1702";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -72,6 +72,7 @@ const PRECACHE = [
  "./img/g_freezer_ice.webp",
  "./img/g_freezer_melt.webp",
  "./img/g_fridge_door.webp",
+ "./img/g_fullmirror.webp",
  "./img/g_kanabox_closed.webp",
  "./img/g_kanabox_open.webp",
  "./img/g_microwave_closed.webp",
@@ -87,6 +88,8 @@ const PRECACHE = [
  "./img/g_tvcab_mid.webp",
  "./img/g_tvcab_right.webp",
  "./img/g_tvstand_dolls.webp",
+ "./img/g_uppercab_closed.webp",
+ "./img/g_uppercab_open.webp",
  "./img/g_usagi.webp",
  "./img/g_usagi_santa.webp",
  "./img/g_vanity_closed.webp",
@@ -183,6 +186,7 @@ const PRECACHE = [
  "./img/p_bleach.webp",
  "./img/p_cabkey.webp",
  "./img/p_g1_letter.webp",
+ "./img/p_g2_cablock.webp",
  "./img/p_g3_usagi.webp",
  "./img/p_g4_cabmid.webp",
  "./img/p_g4_cabright.webp",
@@ -190,6 +194,7 @@ const PRECACHE = [
  "./img/p_g4_keyhole.webp",
  "./img/sock_telescope.webp",
  "./img/tv_room.webp",
+ "./img/uv_text.webp",
  "./img/v_anbang1.webp",
  "./img/v_anbang2.webp",
  "./img/v_geosil1.webp",
