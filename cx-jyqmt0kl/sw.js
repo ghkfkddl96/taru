@@ -1,5 +1,5 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261224-0057";
+const CACHE = "chiikawa-CXE-20261224-0713";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -7,6 +7,10 @@ const PRECACHE = [
  "./icon.png",
  "./vendor/jsqr.js",
  "./audio/usagi_ura_yaha.mp3",
+ "./audio/star_yaho.mp3",
+ "./audio/star_wow.mp3",
+ "./audio/star_yay.mp3",
+ "./audio/star_bye.mp3",
  "./audio/tone_kurimanju.mp3",
  "./audio/tone_shisa.mp3",
  "./audio/tone_momonga.mp3",
@@ -79,6 +83,8 @@ const PRECACHE = [
  "./img/g_microwave_empty.webp",
  "./img/g_microwave_open.webp",
  "./img/g_mirror_front.webp",
+ "./img/g_muchbox_closed.webp",
+ "./img/g_muchbox_open.webp",
  "./img/g_otdoor_open.webp",
  "./img/g_shelftop.webp",
  "./img/g_shelftop_lit.webp",
@@ -97,6 +103,7 @@ const PRECACHE = [
  "./img/g_usagi_santa.webp",
  "./img/g_vanity_closed.webp",
  "./img/g_vanity_empty.webp",
+ "./img/g_vanity_mirror.webp",
  "./img/g_vanity_open.webp",
  "./img/g_washer_done.webp",
  "./img/g_washer_idle.webp",
@@ -173,6 +180,7 @@ const PRECACHE = [
  "./img/iz_santasuit.webp",
  "./img/iz_silverkey.webp",
  "./img/iz_star.webp",
+ "./img/iz_starmap.webp",
  "./img/iz_starpiece.webp",
  "./img/iz_stick.webp",
  "./img/iz_telescope.webp",
