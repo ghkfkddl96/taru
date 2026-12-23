@@ -1,11 +1,17 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261223-1553";
+const CACHE = "chiikawa-CXE-20261223-1644";
 const PRECACHE = [
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./icon.png",
  "./vendor/jsqr.js",
+ "./audio/usagi_ura_yaha.mp3",
+ "./audio/tone_kurimanju.mp3",
+ "./audio/tone_shisa.mp3",
+ "./audio/tone_momonga.mp3",
+ "./audio/tone_crab.mp3",
+ "./audio/tone_melody.mp3",
  "./img/black_star.webp",
  "./img/black_star_hit.webp",
  "./img/black_star_sly.webp",
@@ -37,7 +43,6 @@ const PRECACHE = [
  "./img/c_laundry3.webp",
  "./img/c_paint_closed.webp",
  "./img/c_paint_empty.webp",
- "./img/c_paint_open.webp",
  "./img/c_pur_blue.webp",
  "./img/c_pur_green.webp",
  "./img/c_pur_off.webp",
@@ -51,13 +56,10 @@ const PRECACHE = [
  "./img/c_wood_closed.webp",
  "./img/c_wood_empty.webp",
  "./img/c_wood_open.webp",
- "./img/dolls/01_chiikawa_256.png",
- "./img/dolls/02_hachiware_256.png",
- "./img/dolls/03_usagi_256.png",
- "./img/dolls/06_rakko_256.png",
- "./img/dolls/09_kurimanju_1_256.png",
+ "./img/dolls/01_chiikawa_256.webp",
+ "./img/dolls/02_hachiware_256.webp",
+ "./img/dolls/03_usagi_256.webp",
  "./img/e_escape.webp",
- "./img/e_escape_a.webp",
  "./img/g_airfryer_closed.webp",
  "./img/g_airfryer_cookies.webp",
  "./img/g_chest_closed.webp",
@@ -122,10 +124,10 @@ const PRECACHE = [
  "./img/it_hat_engrave.webp",
  "./img/it_key.webp",
  "./img/it_laundry.webp",
- "./img/it_paper1.png",
- "./img/it_paper2.png",
- "./img/it_paper3.png",
- "./img/it_paper4.png",
+ "./img/it_paper1.webp",
+ "./img/it_paper2.webp",
+ "./img/it_paper3.webp",
+ "./img/it_paper4.webp",
  "./img/it_photos.webp",
  "./img/it_remote.webp",
  "./img/it_remoteon.webp",
@@ -155,10 +157,10 @@ const PRECACHE = [
  "./img/iz_handwarmer.webp",
  "./img/iz_key.webp",
  "./img/iz_laundry.webp",
- "./img/iz_paper1.png",
- "./img/iz_paper2.png",
- "./img/iz_paper3.png",
- "./img/iz_paper4.png",
+ "./img/iz_paper1.webp",
+ "./img/iz_paper2.webp",
+ "./img/iz_paper3.webp",
+ "./img/iz_paper4.webp",
  "./img/iz_remote.webp",
  "./img/iz_remoteon.webp",
  "./img/iz_ribbon.webp",
@@ -173,20 +175,19 @@ const PRECACHE = [
  "./img/m_deka.webp",
  "./img/m_deka_down.webp",
  "./img/m_handwarmer.webp",
- "./img/p_a1_blanket.png",
- "./img/p_a1_paper.png",
- "./img/p_a1_sock.png",
- "./img/p_a2_blanket.png",
- "./img/p_a2_paper.png",
- "./img/p_bleach.png",
- "./img/p_cabkey.png",
- "./img/p_g1_letter.png",
- "./img/p_g3_usagi.png",
- "./img/p_g4_cabmid.png",
- "./img/p_g4_cabright.png",
- "./img/p_g4_dolls.png",
- "./img/p_g4_keyhole.png",
- "./img/p_g4_kurimanju.png",
+ "./img/p_a1_blanket.webp",
+ "./img/p_a1_paper.webp",
+ "./img/p_a1_sock.webp",
+ "./img/p_a2_blanket.webp",
+ "./img/p_a2_paper.webp",
+ "./img/p_bleach.webp",
+ "./img/p_cabkey.webp",
+ "./img/p_g1_letter.webp",
+ "./img/p_g3_usagi.webp",
+ "./img/p_g4_cabmid.webp",
+ "./img/p_g4_cabright.webp",
+ "./img/p_g4_dolls.webp",
+ "./img/p_g4_keyhole.webp",
  "./img/sock_telescope.webp",
  "./img/tv_room.webp",
  "./img/v_anbang1.webp",
@@ -201,24 +202,24 @@ const PRECACHE = [
  "./img/v_geosil4_dark.webp",
  "./img/v_otbang1.webp",
  "./img/v_otbang2.webp",
- "./img/v_otbang3.webp",
- "./audio/usagi_ura_yaha.mp3",
- "./audio/tone_kurimanju.mp3",
- "./audio/tone_shisa.mp3",
- "./audio/tone_momonga.mp3",
- "./audio/tone_crab.mp3",
- "./audio/tone_melody.mp3"
+ "./img/v_otbang3.webp"
 ];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await Promise.all(PRECACHE.map(async (u) => {
-      try {
-        const res = await fetch(new Request(u, { cache: "reload" }));
-        if (res && (res.ok || res.type === "opaque")) await c.put(u, res.clone());
-      } catch (_) {}
-    }));
+    /* 12/23: 한꺼번에 200개를 부르면 지금 보려는 그림이 밀린다 → 4개씩, 실패하면 3번까지. no-cache = 이미 받은 것은 바뀌었는지만 확인 */
+    const list = PRECACHE.slice();
+    const one = async () => {
+      for (let u; (u = list.shift());) for (let k = 0; k < 3; k++) {
+        try {
+          const res = await fetch(new Request(u, { cache: "no-cache" }));
+          if (res && res.ok) { await c.put(u, res); break; }
+        } catch (_) {}
+        await new Promise((r) => setTimeout(r, 800));
+      }
+    };
+    await Promise.all([one(), one(), one(), one()]);
     await self.skipWaiting();
   })());
 });
