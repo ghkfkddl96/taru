@@ -1,5 +1,5 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261224-1814";
+const CACHE = "chiikawa-CXE-20261224-1840";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -80,6 +80,8 @@ const PRECACHE = [
  "./img/g_dock_closed.webp",
  "./img/g_dock_open.webp",
  "./img/g_door_wreath.webp",
+ "./img/g_doorlock.webp",
+ "./img/g_doorlock_key.webp",
  "./img/g_freezer_empty.webp",
  "./img/g_freezer_ice.webp",
  "./img/g_freezer_melt.webp",
@@ -273,7 +275,8 @@ const PRECACHE = [
  "./img/v_geosil4_dark.webp",
  "./img/v_otbang1.webp",
  "./img/v_otbang2.webp",
- "./img/v_otbang3.webp"
+ "./img/v_otbang3.webp",
+ "./audio/main_bgm.mp3"
 ];
 
 self.addEventListener("install", (e) => {
