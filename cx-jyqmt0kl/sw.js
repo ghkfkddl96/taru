@@ -1,5 +1,5 @@
 /* 치이카와 크리스마스 탈출기 — 오프라인 서비스워커 (build.mjs 가 생성. 오디세이 sw.js 와 같은 구조) */
-const CACHE = "chiikawa-CXE-20261224-1614";
+const CACHE = "chiikawa-CXE-20261224-1814";
 const PRECACHE = [
  "./",
  "./index.html",
@@ -129,12 +129,12 @@ const PRECACHE = [
  "./img/hw_muff.webp",
  "./img/hw_pack.webp",
  "./img/i_candycane.webp",
- "./img/i_cl_coat.webp",
- "./img/i_cl_hoodie.webp",
- "./img/i_cl_knit.webp",
- "./img/i_cl_pants.webp",
- "./img/i_cl_puffer.webp",
- "./img/i_cl_shirt.webp",
+ "./img/i_cl_brown.webp",
+ "./img/i_cl_char.webp",
+ "./img/i_cl_fleece.webp",
+ "./img/i_cl_grey.webp",
+ "./img/i_cl_olive.webp",
+ "./img/i_cl_stripe.webp",
  "./img/i_ornament.webp",
  "./img/i_santahat.webp",
  "./img/i_strawberry.webp",
